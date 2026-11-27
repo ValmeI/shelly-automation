@@ -24,7 +24,6 @@ trap "rm -f $LOCKFILE" EXIT
 # Go to app directory
 cd "$APP_DIR" || exit 1
 
-# Activate venv and schedule today's jobs
+# Schedule today's jobs (.venv is made by uv sync in deploy.sh)
 # All logging handled by loguru -> logs/shelly_automation.log
-source .venv/bin/activate
-python schedule_today.py
+.venv/bin/python schedule_today.py

@@ -22,6 +22,13 @@ cd ~/git/homelab
 ./deploy.sh -s shelly
 ```
 
+## Local setup
+
+```bash
+uv sync
+uv run python schedule_today.py
+```
+
 ## Configuration
 
 Edit `config.yaml` in this repo, then redeploy:
@@ -51,5 +58,5 @@ atq                          # Check scheduled jobs
 tail -f /home/valme/git/shelly-automation/logs/scheduler.log
 
 # Manual test
-cd /home/valme/git/shelly-automation && source .venv/bin/activate && python switch_control.py on
+cd /home/valme/git/shelly-automation && .venv/bin/python switch_control.py on
 ```
